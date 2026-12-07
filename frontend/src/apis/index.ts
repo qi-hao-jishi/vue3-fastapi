@@ -7,7 +7,8 @@ import type { SignUp, Login, List } from "./model";
 export const userSignUp = (data: SignUp): Promise<any> => post("/user/signup", { ...data }, { isShowLoading: true });
 
 /** 登录 */
-export const userLogin = (data: Login): Promise<any> => post("/user/login", { ...data }, { isShowLoading: true });
+export const userLogin = (data: Login): Promise<any> => 
+  post("/user/login", { ...data }, { isShowLoading: true });
 
 /** 登出 */
 export const userLogout = (): Promise<any> => post("/user/logout");

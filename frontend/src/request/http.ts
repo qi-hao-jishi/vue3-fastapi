@@ -131,7 +131,9 @@ class Http {
   };
 
   // 请求配置 https://www.axios-http.cn/docs/req_config
-  request<T>(url: string, data: string | object = {}, options: IRequestOption): Promise<IResponseData<T>> {
+  request<T>(url: string, 
+    data: string | object = {}, 
+    options: IRequestOption): Promise<IResponseData<T>> {
     // 请求头中的 Content-Type , axios 默认会自动设置合适的 Content-Type
     const withCredentials = true; // 是否携带cookie (放到实例配置中)
     const { url: requestUrl, params: requestData } = this.transformParam(options, data, url);

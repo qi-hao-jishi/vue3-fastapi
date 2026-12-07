@@ -5,3 +5,7 @@ logs
 __pycache__
 public.pem
 private.pem
+
+.venv/
+
+.venv_py314_bak/

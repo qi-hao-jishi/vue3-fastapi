@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# @Time : 2023/1/31 10:04
-# @Author : zxiaosi
 # @desc : 解决跨域请求
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
