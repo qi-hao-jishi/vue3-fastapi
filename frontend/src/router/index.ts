@@ -13,7 +13,7 @@ const routes = [
     component: () => import("@/views/Login.vue"),
   },
   {
-    path: "/",
+    path: "/Layout",
     name: LayoutPage, // 路由名称, 用于添加动态路由 (详见: https://router.vuejs.org/zh/guide/advanced/dynamic-routing.html#%E6%B7%BB%E5%8A%A0%E5%B5%8C%E5%A5%97%E8%B7%AF%E7%94%B1)
     component: () => import(`@/views/${LayoutPage}.vue`),
   },
@@ -24,11 +24,14 @@ const routes = [
   },
 ];
 
+
+// 创建路由实例
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
 });
 
+//`beforeResolve`：组件解析完成、正式跳转之前
 router.beforeResolve(async (to) => {
   const userStore = useUserStore();
 
