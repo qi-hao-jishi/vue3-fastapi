@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # @Time : 2023/1/28 18:48
-# @Author : zxiaosi
-# @desc : 创建会话, 创建与删除所有表, 初始化数据
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 

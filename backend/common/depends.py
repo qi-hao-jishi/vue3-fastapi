@@ -27,6 +27,8 @@ def get_db():
     """ 得到数据库的会话 (数据库依赖) """
     db = SessionLocal()  # 会话工厂(工厂对象帮助我们管理), 创建一个新 Session
     try:
+        # 就是函数式暂时,调用方执行完成了,这里才会继续执行
+        # - 等使用这个依赖的接口函数全部跑完（不管正常返回，还是中途抛异常），控制权回到这个函数，继续往下走，执行 `finally`。
         yield db  # yield 出去给接口使用; 用 yield 而非 return, FastAPI 会在请求结束后执行 finally
     finally:
         db.close()  # 无论是否报错, 请求结束后都关闭会话, 防止连接泄漏
@@ -71,6 +73,7 @@ def check_cookie(request: Request, db: GetDB):
 CheckCookie = Annotated[LocalUser, Depends(check_cookie)]
 
 
+# 这个看可以这么看: 参数可以是 list[str] | None,默认是 None
 def check_permission(code: list[str] | None = None):
     """ 校验权限code -- 鉴权 (Authorization: 校验"你有没有权限")
 
