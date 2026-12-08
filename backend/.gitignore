@@ -6,6 +6,6 @@ __pycache__
 public.pem
 private.pem
 
-.venv/
+venv/
 
-.venv_py314_bak/
+venv_py314_bak/
