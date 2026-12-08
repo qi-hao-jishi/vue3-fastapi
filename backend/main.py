@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# @Time : 2023/1/28 17:27
-# @Author : zxiaosi
 import uvicorn
 from fastapi import FastAPI
 
@@ -27,5 +25,9 @@ init_data()  # 初始化表数据
 
 my_logger.info("项目启动成功！！！")
 
+# if __name__ == '__main__':
+#     uvicorn.run(app, host="127.0.0.1", port=8000)
+
 if __name__ == '__main__':
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
+#               ↑ 传字符串 "main:app"，reload 才能正常工作

@@ -21,7 +21,7 @@ def register_cors(app: FastAPI):
         # 允许的来源白名单：来自配置文件 settings.CORS_ORIGINS
         # 例如 ["http://127.0.0.1:5173"]，务必写精确地址，不要用 "*"
         allow_origins=[str(origin) for origin in settings.CORS_ORIGINS],
-        allow_credentials=True,  # 允许携带凭证(Cookie/Authorization 头)
+        allow_credentials=True,  # 允许携带凭证(Cookie 头)
                                 # 注意：allow_credentials=True 时 allow_origins 不能用 "*"
         allow_methods=["*"],  # 允许的 HTTP 方法：GET/POST/PUT/DELETE 等全部放行
         allow_headers=["*"],  # 允许的请求头：Content-Type、Authorization 等全部放行

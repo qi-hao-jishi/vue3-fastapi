@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# @Time : 2023/1/31 11:21
-# @Author : zxiaosi
 # @desc : 挂载静态文件
 import os
 from pathlib import Path
@@ -12,10 +10,13 @@ from starlette.staticfiles import StaticFiles
 from core.config import settings, FileDirEnum
 
 
+# 挂载进来路径
 def register_mount(app: FastAPI):
     """ 挂载静态文件 -- https://fastapi.tiangolo.com/zh/tutorial/static-files/ """
 
+    # 当前路径
     current_path = Path(settings.STATIC_DIR).absolute().parent  # 获取当前文件夹的上一级目录
+
     for path in [current_path / FileDirEnum.AVATAR.value, current_path / FileDirEnum.ICON.value]:
         os.makedirs(path, exist_ok=True)  # 如果文件夹不存在就创建
 

@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# @Time : 2023/1/28 17:43
-# @Author : zxiaosi
 # @desc : 配置文件
 import os
 from enum import Enum
 from pathlib import Path
 
-from pydantic import BaseSettings, AnyHttpUrl
+from pydantic import BaseSettings, AnyHttpUrl, Field
 
 IS_DEV = True  # 是否开发环境
 

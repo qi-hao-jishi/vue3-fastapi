@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # @Time : 2023-05-18 16:39
-# @Author : zxiaosi
-# @desc : 资源接口
 from fastapi import APIRouter
 
 from common.depends import GetDB, PageQuery
