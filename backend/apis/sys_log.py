@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# @Time : 2023/3/22 17:17
-# @Author : zxiaosi
 # @desc : 日志接口
 from fastapi import APIRouter
 

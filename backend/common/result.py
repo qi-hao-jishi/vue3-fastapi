@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# @Time : 2023/1/30 18:47
-# @Author : zxiaosi
 # @desc : 响应的数据模型与数据结构
 from typing import Any, TypeVar, Generic
 
