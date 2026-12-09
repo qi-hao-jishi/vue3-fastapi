@@ -16,8 +16,10 @@ def set_cookie(key: str, user: LocalUser, response: Response):
 
     _user = user.dict(exclude={"pk"})  # 将用户信息转换为字典, 并排除 pk
 
+    # 保存对象到 redis 中去,key 为 session
     LocalUser(**_user, pk=session).save().expire(settings.REDIS_EXPIRE)  # 生成redis-orm对象, 保存到redis中, 设置过期时间
 
+    # 返回体的 cookie 里面放入这个 session
     response.set_cookie(key=settings.COOKIE_KEY, value=session, expires=settings.COOKIE_MAX_AGE, httponly=False)
 
 
