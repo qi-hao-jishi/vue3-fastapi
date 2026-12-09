@@ -6,6 +6,7 @@
 from fastapi import APIRouter
 from starlette.responses import Response
 
+from common.custom_log import my_logger
 from common.depends import GetDB, CheckCookie, PageQuery
 from common.result import ResultSchema, Result
 from common.route_log import LogRoute
@@ -22,6 +23,7 @@ router = APIRouter(route_class=LogRoute)
 
 @router.post("/login")
 async def user_login(user: UserLogin, response: Response, db: GetDB) -> ResultSchema[UserOut]:
+    my_logger.info("开始登录")
     """ 登录 """
     try:
         user_schema = user_crud.get_user_by_name(db, user.name)  # 获取用户信息

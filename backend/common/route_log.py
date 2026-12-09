@@ -9,13 +9,12 @@ from urllib.parse import parse_qsl
 
 from fastapi.encoders import jsonable_encoder
 from fastapi.routing import APIRoute
-from redis_om import NotFoundError
 from starlette.requests import Request
 from starlette.responses import Response
 
 from core.init_db import SessionLocal
 from crud import sys_log_crud
-from models import RequestIp, SysLog
+from models import RequestIp, SysLog, NotFoundError
 from common.custom_log import my_logger
 from common.custom_exc import DuplicateRequests
 from utils.handle_date import get_current_time
@@ -82,8 +81,14 @@ async def get_request_params(request: Request) -> dict:
 async def save_log(request: Request, duration: float):
     """ 保存日志 """
     request_params = await get_request_params(request)
-    sys_log = SysLog(url=request.get("path"), method=request.method, ip=IPUtils.get_ip(request), params=request_params,
-                     spend_time=duration, create_time=get_current_time())
+
+    params_str = str(request_params)
+    sys_log = SysLog(url=request.get("path"),
+                     method=request.method,
+                     ip=IPUtils.get_ip(request),
+                     params=params_str,
+                     spend_time=duration,
+                     create_time=get_current_time())
 
     my_logger.info(f"访问记录: {jsonable_encoder(sys_log)}.")
 

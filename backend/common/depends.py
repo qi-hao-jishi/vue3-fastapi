@@ -4,7 +4,6 @@
 from typing import Annotated
 
 from fastapi import Depends
-from redis_om import NotFoundError
 from sqlalchemy.orm import Session
 from starlette import status
 from starlette.requests import Request
@@ -12,7 +11,7 @@ from starlette.requests import Request
 from core.config import settings
 from core.init_db import SessionLocal
 from crud import resource_crud, user_crud
-from models import LocalUser
+from models import LocalUser, NotFoundError
 from schemas import PageSchema, LocalUserSchema
 from common.custom_exc import BadCredentials, UserErrors
 

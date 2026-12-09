@@ -43,6 +43,8 @@ def drop_table():
 
 def init_data():
     """ 初始化表数据 """
+    # Session 实现了上下文管理器协议（__enter__ / __exit__）
+    # 这代表会自动执行__enter__ / __exit__
     with SessionLocal() as session:
         user1 = User(name="admin", password="30780cc6f2e56945aaf9c9578c932e22")
         user2 = User(name="user", password="30780cc6f2e56945aaf9c9578c932e22", sex=1)

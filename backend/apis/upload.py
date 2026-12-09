@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# @Time : 2023/4/26 17:35
-# @Author : zxiaosi
 # @desc : 上传文件
 import os
 import shutil

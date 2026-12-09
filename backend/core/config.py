@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     REDIS_GLOBAL_PREFIX: str = "redis-om"  # Redis 全局前缀
 
     DATABASE_URI: str = "mysql+pymysql://root:lajimysql@47.109.62.165:3306/demo?charset=utf8"  # MySQL
-    DATABASE_ECHO: bool = False  # 是否打印数据库日志 (可看到创建表、表数据增删改查的信息)
+    DATABASE_ECHO: bool = True  # 是否打印数据库日志 (可看到创建表、表数据增删改查的信息)
 
     LOGGER_DIR: str = "logs"  # 日志文件夹名
     LOGGER_NAME: str = '{time:YYYY-MM-DD_HH-mm-ss}.log'  # 日志文件名 (时间格式)

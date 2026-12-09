@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# @Time : 2023/1/31 10:05
-# @Author : zxiaosi
 # @desc : 全局异常捕获
 import traceback
 
@@ -99,6 +97,7 @@ def register_exception(app: FastAPI):
 
     @app.exception_handler(Exception)
     async def http_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+        my_logger.info("发生异常了")
         """ 全局异常 """
         my_logger.error(f"全局异常: URL:{request.url}\nHeaders:{request.headers}\n{traceback.format_exc()}")
-        return response_body(request=request, content=Result.fail(msg="未知错误！"))
+        return response_body(request=request, content=Result.fail(msg="未知错误！@@@@"))
