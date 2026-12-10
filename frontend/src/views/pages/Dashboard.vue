@@ -135,13 +135,13 @@ const getCommitDate = (data: any) => {
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-bottom: 20px;
+        margin-bottom: 70px;
 
         .el-image {
           width: 120px;
           height: 120px;
-          border-radius: 50%;
-          border: 1px solid #ccc;
+          border-radius: 20%;
+          border: 1px solid #6711e9;
         }
 
         .key {
@@ -150,7 +150,7 @@ const getCommitDate = (data: any) => {
       }
 
       li:nth-child(2) {
-        border-top: 2px dashed #ccc;
+        border-top: 2px dashed #146112;
         padding-top: 20px;
       }
     }

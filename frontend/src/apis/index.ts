@@ -29,7 +29,7 @@ export const getLogs = (list: List): Promise<any> => get("/log/list", { ...list 
  * 仓库获取语言详情(github被封了, 暂时用不了)
  */
 export const getLangList = async (page: number): Promise<any> => {
-  return await axios.get(`https://api.github.com/repos/zxiaosi/Vue3-FastAPI/commits?page=${page}`);
+  return await axios.get(`https://api.github.com/repos/qi-hao-jishi/vue3-fastapi/commits?page=${page}`);
 };
 
 /** 得到所有角色 */
